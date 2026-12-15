@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7f4">
+<title>Marina Ribeiro — Assinaturas</title>
+<style>
+:root{--orange:#ff8d35;--ink:#202b3d;--paper:#faf7f4;--line:#e8e4e1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#171717;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.sitebar{height:76px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);background:#fff;position:relative}
+.brand{font-size:36px;font-weight:850;letter-spacing:-2px;color:#201d1c}.brand span{color:var(--orange)}
+.globe{position:absolute;right:max(22px,calc((100% - 900px)/2));font-size:27px;color:#35445b}
+.wrap{width:min(100% - 32px,900px);margin:14px auto 50px}
+.profile{background:white;border:1px solid var(--line);border-radius:34px;overflow:hidden}
+.cover{height:205px;background:linear-gradient(115deg,#f7d9c7,#f9a66c);background-position:center 40%;background-size:cover;position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.08),transparent 45%)}
+.identity{padding:0 30px 34px}
+.identity-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:80px}
+.avatar{width:132px;height:132px;border-radius:50%;border:7px solid white;object-fit:cover;background:#e7ddd6;margin-top:-76px;position:relative;z-index:2}
+.stats{display:flex;gap:23px;align-items:center;padding-top:17px;color:#3e3e3e;font-size:21px;white-space:nowrap}
+.stat{display:flex;align-items:center;gap:8px}.stat svg{width:25px;height:25px;stroke:#3b3b3b;fill:none;stroke-width:1.8}
+.name{font-size:39px;line-height:1.15;color:var(--ink);margin:9px 0 3px;font-weight:800;letter-spacing:-1px}
+.verified{display:inline-flex;color:#2585ff;font-size:25px;vertical-align:middle}
+.handle{font-size:24px;color:#333}
+.social{display:flex;gap:18px;margin:32px 0 35px}.social a{width:62px;height:62px;border-radius:50%;background:#f8f5f2;display:grid;place-items:center;color:#333;text-decoration:none;font-size:30px;font-weight:700}
+.section-title{font-size:29px;font-weight:650;margin:0 6px 9px}
+.plan{width:100%;border:0;border-radius:60px;background:var(--orange);color:white;display:flex;align-items:center;justify-content:space-between;padding:23px 56px;margin:10px 0;font-size:30px;text-align:left;cursor:pointer;transition:filter .15s,transform .15s}
+.plan:hover{filter:brightness(.97);transform:translateY(-1px)}.plan strong{font-weight:600;white-space:nowrap}.promotions{margin-top:54px}.promo-head{display:flex;align-items:center;justify-content:space-between;font-size:29px;font-weight:650;margin:0 13px 7px}
+.promo-head span:last-child{color:#999;font-size:34px}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:30px;margin:30px 0;overflow:hidden;min-height:105px}
+.tab{flex:1;display:flex;justify-content:center;align-items:center;gap:14px;font-size:28px;font-weight:600;color:#3b3b3b;border-bottom:4px solid transparent}
+.tab.active{border-bottom-color:var(--orange)}.tab svg{width:29px;height:29px;stroke:#444;fill:none;stroke-width:1.7}
+.feed{background:#fff;border-radius:30px;overflow:hidden;border:1px solid var(--line)}
+.feedhead{display:flex;align-items:center;gap:15px;padding:32px 36px}
+.feedhead img{width:82px;height:82px;object-fit:cover;border-radius:50%;background:#eee}
+.feedname{font-size:25px;color:var(--ink);font-weight:650}.feedhandle{font-size:21px;color:#444;margin-top:3px}
+.feedmenu{margin-left:auto;font-size:28px;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1ece7}
+.empty-gallery{padding:24px;text-align:center;color:#888}
+.admin{position:fixed;right:16px;bottom:16px;border:0;border-radius:30px;background:#202b3d;color:white;padding:13px 18px;font-weight:650;box-shadow:0 8px 30px #0002;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}
+.dialog{width:min(100%,540px);background:white;border-radius:24px;padding:25px;max-height:92vh;overflow:auto;box-shadow:0 18px 60px #0003}
+.dialog h2{margin:0 0 8px;color:var(--ink)}.muted{color:#666;line-height:1.5;font-size:14px}
+.qr{display:block;width:230px;height:230px;object-fit:contain;margin:18px auto;border:1px solid #eee;border-radius:12px;padding:8px}
+.pixtext{padding:13px;border-radius:12px;background:#f7f3ef;word-break:break-all;font-size:13px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:12px;padding:13px 17px;font-weight:700;cursor:pointer}.primary{background:var(--orange);color:white}.secondary{background:#eee;color:#222}
+.field{margin:13px 0}.field label{display:block;font-weight:650;margin-bottom:6px}.field input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#202b3d;color:#fff;border-radius:30px;padding:11px 17px;display:none;z-index:40}.toast.show{display:block}
+@media(max-width:600px){.sitebar{height:72px}.brand{font-size:34px}.wrap{width:calc(100% - 30px);margin-top:12px}.cover{height:170px}.identity{padding:0 20px 26px}.avatar{width:118px;height:118px;margin-top:-67px}.identity-top{min-height:73px}.stats{gap:13px;font-size:16px;padding-top:18px}.stat{gap:5px}.stat svg{width:21px;height:21px}.name{font-size:31px;margin-top:13px}.handle{font-size:20px}.social{margin:28px 0 34px}.social a{width:60px;height:60px}.section-title,.promo-head{font-size:25px}.plan{font-size:23px;padding:20px 29px}.promotions{margin-top:48px}.tabs{min-height:88px;margin:28px 0}.tab{font-size:19px;gap:9px}.tab svg{width:23px;height:23px}.feedhead{padding:24px 20px}.feedhead img{width:70px;height:70px}.feedname{font-size:20px}.feedhandle{font-size:18px}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){.stats{gap:8px;font-size:14px}.plan{font-size:20px;padding:18px 22px}.tab{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="sitebar"><div class="brand">privacy<span>.</span></div><div class="globe">◎</div></header>
+<main class="wrap">
+<section class="profile">
+<div class="cover" id="cover" style="background-image:url('assets/marina-capa.jpg');background-position:center 42%;"></div>
+<div class="identity">
+<div class="identity-top">
+<img class="avatar" id="avatar" alt="Foto de perfil" src="assets/marina-perfil.jpg">
+<div class="stats">
+<span class="stat"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><circle cx="8" cy="8" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>422</span>
+<span class="stat"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m10 8 6 4-6 4zM3 7h18"/></svg>337</span>
+<span class="stat"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>132</span>
+<span class="stat"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>38.1K</span>
+</div>
+</div>
+<h1 class="name">Marina Ribeiro <span class="verified">☑</span></h1>
+<div class="handle">@marina.ribeiro</div>
+<nav class="social"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a></nav>
+<div class="section-title">Assinaturas</div>
+<button class="plan" data-plan="0"><span>1 mês</span><strong>R$ 30,00</strong></button>
+<div class="promotions"><div class="promo-head"><span>Promoções</span><span>⌃</span></div>
+<button class="plan" data-plan="1"><span>3 meses (15% off)</span><strong>R$ 63,75</strong></button>
+<button class="plan" data-plan="2"><span>6 meses (20% off)</span><strong>R$ 120,00</strong></button>
+</div>
+</div></section>
+<section class="tabs"><div class="tab active"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 5h6"/></svg>613 Postagens</div><div class="tab"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m10 8 6 4-6 4zM3 7h18"/></svg>759 Mídias</div></section>
+<section class="feed"><div class="feedhead"><img id="miniAvatar" src="assets/marina-perfil.jpg" alt=""><div><div class="feedname">Marina Ribeiro <span class="verified">☑</span></div><div class="feedhandle">@marina.ribeiro</div></div><div class="feedmenu">⋮</div></div><div class="gallery" id="gallery"></div><div class="empty-gallery">Adicione as fotos autorizadas da galeria pelo painel de edição.</div></section>
+</main>
+<button class="admin" id="openAdmin">⚙ Editar perfil</button>
+<div class="modal" id="pixModal"><div class="dialog"><h2>Pagamento via Pix</h2><p id="planName" class="muted"></p><img id="qr" class="qr" alt="QR Code Pix"><div class="muted">Leia o QR Code com o aplicativo do seu banco ou use o código abaixo.</div><div class="muted" style="margin-top:12px">Pix Copia e Cola</div><div class="pixtext" id="pixText"></div><div class="actions"><button class="btn primary" id="copyPix">Copiar e colar Pix</button><button class="btn secondary" id="closePix">Fechar</button></div><p class="muted">O pagamento é realizado diretamente no aplicativo do seu banco. Este site não confirma automaticamente o pagamento.</p></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><h2>Editar perfil</h2><p class="muted">Nesta versão, as alterações ficam salvas somente neste navegador. Para que todos os visitantes vejam as alterações, será necessário conectar um backend e publicar novamente.</p>
+<div class="field"><label>Foto de perfil</label><input type="file" id="avatarFile" accept="image/*"></div><div class="field"><label>Foto de capa</label><input type="file" id="coverFile" accept="image/*"></div><div class="field"><label>Fotos da galeria</label><input type="file" id="galleryFiles" accept="image/*" multiple></div>
+<div class="actions"><button class="btn secondary" id="closeAdmin">Fechar</button><button class="btn primary" id="saveAdmin">Salvar neste navegador</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const plans=[
+{title:"1 mês",price:"R$ 30,00",pix:"PIX1"},
+{title:"3 meses (15% off)",price:"R$ 63,75",pix:"PIX2"},
+{title:"6 meses (20% off)",price:"R$ 120,00",pix:"PIX3"}
+];
+const pix=["00020101021226990014br.gov.bcb.pix2577qrcode.pagsmile.com.br/qrs1/v2/012exTbZ88JiseDOYPRtvj2IFoNj67Hm8d8Er2BSjGdiI2520400005303986540530.005802BR5917APEX STUDIOS LTDA6009SAO PAULO62070503***6304AC2F","00020101021226990014br.gov.bcb.pix2577qrcode.pagsmile.com.br/qrs1/v2/01fox06Z5FtZ05dZXgXd4jpm7UmfzgNgUTYkzPs6dyqqkf520400005303986540563.755802BR5917APEX STUDIOS LTDA6009SAO PAULO62070503***6304F5C9","00020101021226990014br.gov.bcb.pix2577qrcode.pagsmile.com.br/qrs1/v2/01gWz3qVapaq33wkeJFzodIfvX9AJWskOcOl0qcXdIFb3i5204000053039865406120.005802BR5917APEX STUDIOS LTDA6009SAO PAULO62070503***6304256F"];
+function showToast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.plan);document.getElementById("planName").textContent=plans[i].title+" — "+plans[i].price;document.getElementById("pixText").textContent=pix[i];document.getElementById("qr").src="assets/pix-plano-"+(i+1)+".png";document.getElementById("pixModal").classList.add("show")}));
+document.getElementById("closePix").onclick=()=>document.getElementById("pixModal").classList.remove("show");
+document.getElementById("copyPix").onclick=async()=>{
+  const code=document.getElementById("pixText").textContent;
+  try {
+    if(navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(code);
+    } else {
+      const area=document.createElement("textarea");
+      area.value=code; area.setAttribute("readonly","");
+      area.style.position="fixed"; area.style.opacity="0";
+      document.body.appendChild(area); area.select();
+      const ok=document.execCommand("copy"); area.remove();
+      if(!ok) throw new Error("copy_failed");
+    }
+    showToast("Pix Copia e Cola copiado!");
+  } catch(e) {
+    showToast("Não foi possível copiar. Selecione e copie o código manualmente.");
+  }
+};
+const admin=document.getElementById("adminModal");document.getElementById("openAdmin").onclick=()=>admin.classList.add("show");document.getElementById("closeAdmin").onclick=()=>admin.classList.remove("show");
+function readFile(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+document.getElementById("saveAdmin").onclick=async()=>{try{const av=document.getElementById("avatarFile").files[0],cv=document.getElementById("coverFile").files[0],gs=[...document.getElementById("galleryFiles").files];if(av){const u=await readFile(av);localStorage.setItem("marinaAvatar",u)}if(cv){const u=await readFile(cv);localStorage.setItem("marinaCover",u)}if(gs.length){const arr=[];for(const f of gs.slice(0,12))arr.push(await readFile(f));localStorage.setItem("marinaGallery",JSON.stringify(arr))}applySaved();admin.classList.remove("show");showToast("Alterações salvas neste navegador.")}catch(e){showToast("Não foi possível salvar as imagens.")}};
+function applySaved(){const av=localStorage.getItem("marinaAvatar"),cv=localStorage.getItem("marinaCover"),ga=JSON.parse(localStorage.getItem("marinaGallery")||"[]");if(av){document.getElementById("avatar").src=av;document.getElementById("miniAvatar").src=av}if(cv)document.getElementById("cover").style.backgroundImage=`url("${cv}")`;if(ga.length){const g=document.getElementById("gallery");g.innerHTML="";ga.forEach(s=>{const im=document.createElement("img");im.src=s;g.appendChild(im)});document.querySelector(".empty-gallery").style.display="none"}}
+applySaved();
+</script>
+</body></html>
